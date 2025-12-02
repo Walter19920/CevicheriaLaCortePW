@@ -1,0 +1,505 @@
+/* ===== ESTILOS DASHBOARD ADMIN - LA CORTE ===== */
+
+/* Variables de colores */
+:root {
+  --primary: #0d6efd;
+  --success: #28a745;
+  --warning: #ffc107;
+  --info: #17a2b8;
+  --danger: #dc3545;
+  --dark: #212529;
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* Fondo general */
+body {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar mejorado */
+.navbar {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  background: rgba(33, 37, 41, 0.95) !important;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+  transition: all 0.3s;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+}
+
+.nav-link {
+  transition: all 0.3s;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+  color: #ffc107 !important;
+}
+
+/* Cards de estadísticas con efectos glassmorphism */
+.card {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Tarjetas de estadísticas con gradientes */
+.bg-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.bg-success {
+  background: linear-gradient(135deg, #43e97b, #38f9d7) !important;
+  box-shadow: 0 10px 30px rgba(67, 233, 123, 0.4);
+}
+
+.bg-warning {
+  background: linear-gradient(135deg, #fa709a, #fee140) !important;
+  box-shadow: 0 10px 30px rgba(250, 112, 154, 0.4);
+}
+
+.bg-info {
+  background: linear-gradient(135deg, #4facfe, #00f2fe) !important;
+  box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+}
+
+/* Iconos de estadísticas */
+.stat-icon {
+  opacity: 0.2;
+  transition: all 0.3s;
+}
+
+.card:hover .stat-icon {
+  opacity: 0.4;
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* Animación de números */
+.card-body h3 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: countUp 1s ease-out;
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card headers con gradientes */
+.card-header {
+  border: none;
+  font-weight: 600;
+  padding: 15px 20px;
+  border-radius: 20px 20px 0 0 !important;
+}
+
+.card-header.bg-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+}
+
+.card-header.bg-success {
+  background: linear-gradient(135deg, #43e97b, #38f9d7) !important;
+}
+
+.card-header.bg-warning {
+  background: linear-gradient(135deg, #fa709a, #fee140) !important;
+  color: #fff !important;
+}
+
+.card-header.bg-info {
+  background: linear-gradient(135deg, #4facfe, #00f2fe) !important;
+}
+
+.card-header.bg-dark {
+  background: linear-gradient(135deg, #2c3e50, #34495e) !important;
+}
+
+/* Área de gráficos */
+canvas {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Lista de productos top */
+.list-group-item {
+  border: none;
+  border-left: 4px solid #667eea;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.list-group-item:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  border-left-color: #ffc107;
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Badges con gradientes */
+.badge {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  animation: badgePop 0.5s ease-out;
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.badge.bg-warning {
+  background: linear-gradient(135deg, #fa709a, #fee140) !important;
+  color: #fff;
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+}
+
+.badge.bg-info {
+  background: linear-gradient(135deg, #4facfe, #00f2fe) !important;
+}
+
+.badge.bg-success {
+  background: linear-gradient(135deg, #43e97b, #38f9d7) !important;
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(135deg, #6c757d, #545b62) !important;
+}
+
+/* Tablas mejoradas */
+.table-responsive {
+  max-height: 450px;
+  overflow-y: auto;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.table-responsive::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.table thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 15px;
+  border: none;
+}
+
+.table tbody tr {
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  transform: scale(1.01);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.table tbody td {
+  vertical-align: middle;
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* Botones con efectos */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  color: white;
+}
+
+.btn-light {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  color: #333;
+}
+
+/* Modal mejorado */
+.modal-content {
+  border-radius: 25px;
+  border: none;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  animation: modalSlideIn 0.4s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 20px 25px;
+  border: none;
+}
+
+.modal-body {
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.98);
+}
+
+/* Form inputs mejorados */
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+  padding: 12px 15px;
+  transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+  transform: scale(1.02);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Loading spinner mejorado */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.4rem;
+  animation: spin 1s linear infinite, pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Code tags */
+code {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-weight: 600;
+  color: #e83e8c;
+  border: 1px solid #dee2e6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .card-body h3 {
+    font-size: 2rem;
+  }
+  
+  .stat-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-body h3 {
+    font-size: 1.5rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+  
+  .table thead th {
+    font-size: 0.75rem;
+    padding: 10px;
+  }
+  
+  .table tbody td {
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+}
+
+/* Efectos de entrada */
+.row.g-3 > div {
+  animation: slideInUp 0.6s ease-out backwards;
+}
+
+.row.g-3 > div:nth-child(1) { animation-delay: 0.1s; }
+.row.g-3 > div:nth-child(2) { animation-delay: 0.2s; }
+.row.g-3 > div:nth-child(3) { animation-delay: 0.3s; }
+.row.g-3 > div:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto hover en filas de tabla */
+.table tbody tr td:first-child {
+  font-weight: 600;
+}
+
+/* Alert info personalizado */
+.alert-info {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(79, 172, 254, 0.3);
+}
